@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE jasperReport PUBLIC "-//JasperReports//DTD Report Design//EN"
+"http://jasperreports.sourceforge.net/dtds/jasperreport.dtd">
+
+<jasperReport name="factura"
+ pageWidth="595"
+ pageHeight="842"
+ columnWidth="555"
+ leftMargin="20"
+ rightMargin="20"
+ topMargin="20"
+ bottomMargin="20">
+
+    <parameter name="nombreHotel" class="java.lang.String"/>
+    <parameter name="datosHuesped" class="java.lang.String"/>
+    <parameter name="datosHabitacion" class="java.lang.String"/>
+    <parameter name="entrada" class="java.lang.String"/>
+    <parameter name="salida" class="java.lang.String"/>
+    <parameter name="cantidadNoches" class="java.lang.String"/>
+    <parameter name="precioNoche" class="java.lang.String"/>
+    <parameter name="importeTotal" class="java.lang.String"/>
+
+    <title>
+        <band height="110">
+            <rectangle>
+                <reportElement x="0" y="0" width="555" height="10" backcolor="#1E3A8A"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="0" y="25" width="280" height="35"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="24" isBold="true" pdfFontName="Helvetica-Bold"/>
+                </textElement>
+                <text><![CDATA[FACTURA DE RESERVA]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="0" y="60" width="280" height="25" forecolor="#4B5563"/>
+                <textElement verticalAlignment="Top">
+                    <font size="14" isItalic="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{nombreHotel}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="380" y="25" width="175" height="15" forecolor="#1E3A8A"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DOCUMENTO OFICIAL]]></text>
+            </staticText>
+            
+            <textField pattern="dd/MM/yyyy">
+                <reportElement x="380" y="42" width="175" height="15" forecolor="#6B7280"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Fecha emisión: " + new java.text.SimpleDateFormat("dd/MM/yyyy").format(new java.util.Date())]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="100" width="555" height="1" forecolor="#E5E7EB"/>
+                <graphicElement><pen lineWidth="1.0"/></graphicElement>
+            </line>
+        </band>
+    </title>
+
+    <detail>
+        <band height="320">
+
+            <staticText>
+                <reportElement x="0" y="10" width="555" height="20" forecolor="#1E3A8A"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DETALLES DEL HUÉSPED Y ALOJAMIENTO]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="35" width="555" height="25" backcolor="#F9FAFB"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="10" y="35" width="140" height="25" forecolor="#374151"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Titular de la Reserva:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="160" y="35" width="385" height="25" forecolor="#111827"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{datosHuesped}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="10" y="65" width="140" height="25" forecolor="#374151"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Habitación asignada:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="160" y="65" width="385" height="25" forecolor="#111827"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{datosHabitacion}]]></textFieldExpression>
+            </textField>
+
+            <rectangle>
+                <reportElement x="0" y="95" width="555" height="25" backcolor="#F9FAFB"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="10" y="95" width="140" height="25" forecolor="#374151"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fecha de Check-In:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="160" y="95" width="385" height="25" forecolor="#111827"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{entrada} != null ? $P{entrada} : " - "]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="10" y="125" width="140" height="25" forecolor="#374151"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Fecha de Check-Out:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="160" y="125" width="385" height="25" forecolor="#111827"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{salida} != null ? $P{salida} : " - "]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement x="0" y="175" width="555" height="20" forecolor="#1E3A8A"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[DESGLOSE DE CONCEPTOS E IMPORTE]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="200" width="555" height="25" backcolor="#1E3A8A"/>
+                <graphicElement><pen lineWidth="0.0"/></graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="10" y="200" width="240" height="25" forecolor="#FFFFFF"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Concepto / Estancia]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement x="260" y="200" width="80" height="25" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Estancia]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement x="350" y="200" width="100" height="25" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Precio / Noche]]></text>
+            </staticText>
+            
+            <staticText>
+                <reportElement x="460" y="200" width="85" height="25" forecolor="#FFFFFF"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Subtotal]]></text>
+            </staticText>
+
+            <rectangle>
+                <reportElement x="0" y="225" width="555" height="35" backcolor="#FFFFFF" forecolor="#E5E7EB"/>
+                <graphicElement>
+                    <pen lineWidth="1.0" lineColor="#E5E7EB"/>
+                </graphicElement>
+            </rectangle>
+            <textField>
+                <reportElement x="10" y="225" width="240" height="35" forecolor="#374151"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Alojamiento hotelero"]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="260" y="225" width="80" height="35" forecolor="#374151"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{cantidadNoches}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="350" y="225" width="100" height="35" forecolor="#374151"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{precioNoche}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="460" y="225" width="85" height="35" forecolor="#374151"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{importeTotal}]]></textFieldExpression>
+            </textField>
+
+            <rectangle>
+                <reportElement x="320" y="275" width="235" height="35" backcolor="#EFF6FF" forecolor="#BFDBFE"/>
+                <graphicElement>
+                    <pen lineWidth="1.0" lineColor="#BFDBFE"/>
+                </graphicElement>
+            </rectangle>
+            <staticText>
+                <reportElement x="330" y="275" width="100" height="35" forecolor="#1E3A8A"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[TOTAL NETO:]]></text>
+            </staticText>
+            <textField>
+                <reportElement x="440" y="275" width="105" height="35" forecolor="#1E3A8A"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="14" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{importeTotal}]]></textFieldExpression>
+            </textField>
+
+        </band>
+    </detail>
+
+</jasperReport>

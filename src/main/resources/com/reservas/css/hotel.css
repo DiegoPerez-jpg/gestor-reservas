@@ -1,0 +1,64 @@
+/* Fondo general */
+.vbox {
+    -fx-background-color: #f0f4f8; /* azul muy claro */
+}
+
+/* Botones principales */
+.button.main-button {
+    -fx-background-color: #1E3C72;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button.main-button:hover {
+    -fx-background-color: #2A5298;
+}
+
+/* Botón secundario si hace falta */
+.button.secondary-button {
+    -fx-background-color: #2A5298;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button.secondary-button:hover {
+    -fx-background-color: #1E3C72;
+}
+
+/* ComboBoxes */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #2A5298;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 2 5 2 5;
+}
+
+/* GridPane calendario */
+.grid-pane {
+    -fx-background-color: white;
+    -fx-border-color: #2A5298;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+/* Text días seleccionados */
+.text#diasSeleccionadosText {
+    -fx-fill: #1E3C72;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+/* VBox de habitaciones */
+.vbox#habitacionesVBox {
+    -fx-background-color: white;
+    -fx-border-color: #2A5298;
+    -fx-border-radius: 6;
+    -fx-padding: 10;
+}

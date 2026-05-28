@@ -1,0 +1,22 @@
+/* Fondo del MenuBar */
+.menu-bar {
+    -fx-background-color: linear-gradient(to bottom, #1E3C72, #2A5298);
+}
+
+/* Menús */
+.menu {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Items de menú */
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+}
+
+/* Hover sobre los items */
+.menu-item:hover {
+    -fx-background-color: #3B6BA5;
+    -fx-text-fill: white;
+}

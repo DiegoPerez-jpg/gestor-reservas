@@ -1,0 +1,40 @@
+/* Fondo general de la ventana */
+.vbox {
+    -fx-background-color: #f0f4f8; /* azul muy claro */
+}
+
+/* Título principal */
+.title-text {
+    -fx-fill: #1E3C72; /* azul de la paleta */
+    -fx-font-weight: bold;
+}
+
+/* ListView de reservas */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #2A5298;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-padding: 5;
+}
+
+/* Botón principal */
+.button.main-button {
+    -fx-background-color: #1E3C72; /* azul fuerte */
+    -fx-text-fill: white;           /* fuerza el texto blanco */
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.button.main-button:hover {
+    -fx-background-color: #2A5298;  /* azul más claro al hover */
+    -fx-text-fill: white;           /* texto siempre blanco */
+}
+
+/* Textos secundarios si hay */
+.text.secondary-text {
+    -fx-fill: #2A5298;
+    -fx-font-weight: bold;
+}

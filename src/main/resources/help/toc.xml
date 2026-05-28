@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE toc
+PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp TOC Version 2.0//EN"
+"http://java.sun.com/products/javahelp/toc_2_0.dtd">
+
+<toc version="2.0">
+
+<tocitem text="Inicio" target="index">
+
+    <tocitem text="Iniciar sesión" target="login"/>
+    <tocitem text="Crear cuenta" target="crearCuenta"/>
+    <tocitem text="Seleccionar hotel" target="hotelSelector"/>
+    <tocitem text="Seleccionar habitación y fechas" target="habitacionSelector"/>
+    <tocitem text="Mis reservas" target="misReservas"/>
+    <tocitem text="Menú de usuario" target="menuUsuario"/>
+
+</tocitem>
+
+</toc>
